@@ -1,0 +1,16 @@
+{
+  "id": "com.lgweather.app",
+  "version": "1.0.0",
+  "vendor": "lgweather",
+  "type": "web",
+  "main": "index.html",
+  "title": "Weather",
+  "appDescription": "Live weather, hourly detail and 10-day forecasts",
+  "icon": "assets/icon.png",
+  "largeIcon": "assets/largeIcon.png",
+  "splashBackground": "assets/splash.png",
+  "iconColor": "#1f5fae",
+  "resolution": "1920x1080",
+  "disableBackHistoryAPI": true,
+  "requiredACG": []
+}

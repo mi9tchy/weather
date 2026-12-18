@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weather</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="booting">
+  <!-- Shared gradients for every weather icon (kept rendered: display:none breaks gradients on old engines) -->
+  <svg id="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="g-sun" gradientUnits="userSpaceOnUse" cx="-3" cy="-4" r="16">
+        <stop offset="0" stop-color="#fff3b0"/>
+        <stop offset="1" stop-color="#ffb21c"/>
+      </radialGradient>
+      <radialGradient id="g-sun-glow" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="22">
+        <stop offset="0.45" stop-color="#ffe9a8" stop-opacity="0.42"/>
+        <stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="g-moon-glow" gradientUnits="userSpaceOnUse" cx="1" cy="1" r="21">
+        <stop offset="0.5" stop-color="#dfe7ff" stop-opacity="0.2"/>
+        <stop offset="1" stop-color="#dfe7ff" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="g-moon" gradientUnits="userSpaceOnUse" x1="-12" y1="-12" x2="12" y2="12">
+        <stop offset="0" stop-color="#fffdf2"/>
+        <stop offset="1" stop-color="#cfd8e8"/>
+      </linearGradient>
+      <linearGradient id="g-cloud" gradientUnits="userSpaceOnUse" x1="0" y1="-14" x2="0" y2="14">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset="1" stop-color="#d2dbe8"/>
+      </linearGradient>
+      <linearGradient id="g-cloud-grey" gradientUnits="userSpaceOnUse" x1="0" y1="-14" x2="0" y2="14">
+        <stop offset="0" stop-color="#e6ebf2"/>
+        <stop offset="1" stop-color="#a9b4c4"/>
+      </linearGradient>
+      <linearGradient id="g-cloud-dark" gradientUnits="userSpaceOnUse" x1="0" y1="-14" x2="0" y2="14">
+        <stop offset="0" stop-color="#a3aebf"/>
+        <stop offset="1" stop-color="#5f6a7d"/>
+      </linearGradient>
+      <linearGradient id="g-cloud-back" gradientUnits="userSpaceOnUse" x1="0" y1="-14" x2="0" y2="14">
+        <stop offset="0" stop-color="#b8c2d0"/>
+        <stop offset="1" stop-color="#7c879a"/>
+      </linearGradient>
+      <linearGradient id="g-bolt" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffe66b"/>
+        <stop offset="1" stop-color="#ffaa00"/>
+      </linearGradient>
+      <linearGradient id="g-chart" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+        <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div id="sky" aria-hidden="true">
+    <div class="sky-layer" id="sky-a"></div>
+    <div class="sky-layer" id="sky-b"></div>
+    <div id="glow"></div>
+    <div id="clouds"></div>
+    <canvas id="fx"></canvas>
+    <div id="flash"></div>
+    <div id="shade"></div>
+  </div>
+
+  <div id="stage">
+    <div id="app">
+      <header id="topbar">
+        <nav id="places" data-nav-group data-nav-axis="x" data-nav-remember data-nav-clip data-nav-down="#day-list"></nav>
+        <div id="top-actions" data-nav-down="#day-list">
+          <div class="chip round focusable" id="btn-settings" data-action="settings" data-key="settings" title="Settings"></div>
+        </div>
+        <div id="clock"><div id="clock-time">--:--</div><div id="clock-date"></div></div>
+      </header>
+
+      <main id="main">
+        <section id="hero"></section>
+        <section id="daily" class="panel">
+          <h2 class="section-title">10-day forecast</h2>
+          <div id="day-list" data-nav-group data-nav-axis="y" data-nav-remember></div>
+        </section>
+      </main>
+
+      <section id="hourly" class="panel">
+        <div class="section-head">
+          <h2 class="section-title" id="hourly-title">Hourly forecast</h2>
+          <div id="hourly-hint">Temperature &middot; chance of rain &middot; wind</div>
+        </div>
+        <div id="hour-viewport" data-nav-clip>
+          <div id="hour-track" data-nav-group data-nav-axis="x" data-nav-remember></div>
+        </div>
+      </section>
+
+      <footer id="footer">
+        <div id="status"></div>
+        <div id="legend" data-nav-group data-nav-axis="x">
+          <div class="legend-item focusable" data-action="places" data-key="act-places"><i class="ckey red"></i>Places</div>
+          <div class="legend-item focusable" data-action="refresh" data-key="act-refresh"><i class="ckey green"></i>Refresh</div>
+          <div class="legend-item focusable" data-action="units" data-key="act-units"><i class="ckey yellow"></i><span id="legend-units">Show &deg;F</span></div>
+          <div class="legend-item focusable" data-action="ambient" data-key="act-ambient"><i class="ckey blue"></i>Ambient</div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <div id="layers"></div>
+  <div id="toast" role="status"></div>
+
+  <script src="js/core.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/providers.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/views.js"></script>
+  <script src="js/overlays.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

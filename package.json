@@ -1,0 +1,25 @@
+{
+  "name": "lgweather",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Weather app for LG webOS TVs (webOS 4 and newer) using BBC Weather forecasts with Open-Meteo as a backup",
+  "license": "UNLICENSED",
+  "scripts": {
+    "serve": "node tools/serve.js",
+    "check": "node tools/check-compat.js",
+    "assets": "node tools/render-assets.js",
+    "package": "node tools/build.js",
+    "build": "npm run check && npm run package",
+    "tv:install": "node tools/tv.js install",
+    "tv:launch": "node tools/tv.js launch",
+    "tv:inspect": "node tools/tv.js inspect"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "@webos-tools/cli": "^3.2.6",
+    "acorn": "^8.15.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
